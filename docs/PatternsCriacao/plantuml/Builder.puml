@@ -1,0 +1,52 @@
+@startuml Builder
+
+' Diagrama de Classes - Builder (Celular)
+
+interface ICelular {
+    +void BuildTela()
+    +void BuildBateria()
+    +void BuildSistema()
+    +void BuildCamera()
+    +Celular Celular
+}
+
+class Celular {
+    +Nome: string
+    +tela: string
+    +bateria: string
+    +sistema: string
+    +camera: string
+    +ToString(): string
+}
+
+class AndroidBuilder {
+    -celular: Celular
+    +AndroidBuilder()
+    +void BuildTela()
+    +void BuildBateria()
+    +void BuildSistema()
+    +void BuildCamera()
+    +Celular Celular
+}
+
+class IphoneBuilder {
+    -celular: Celular
+    +IphoneBuilder()
+    +void BuildTela()
+    +void BuildBateria()
+    +void BuildSistema()
+    +void BuildCamera()
+    +Celular Celular
+}
+
+class Fabricante {
+    +void Construtor(ICelular celularBuilder)
+}
+
+ICelular <|.. AndroidBuilder
+ICelular <|.. IphoneBuilder
+AndroidBuilder o-- Celular
+IphoneBuilder o-- Celular
+Fabricante ..> ICelular
+
+@enduml

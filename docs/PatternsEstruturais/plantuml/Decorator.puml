@@ -1,0 +1,46 @@
+@startuml Decorator
+
+' Diagrama de Classes - Decorator
+
+abstract class ItemBiblioteca {
+    +NumeroCopias: int
+    +void Exibe()
+}
+
+class Livro {
+    +Autor: string
+    +Titulo: string
+    +Livro(string autor, string titulo, int numeroCopias)
+    +void Exibe()
+}
+
+class Video {
+    +Diretor: string
+    +Titulo: string
+    +MinutosDuracao: int
+    +Video(string diretor, string titulo, int minutosDuracao, int numeroCopias)
+    +void Exibe()
+}
+
+class Decorator {
+    -itemBiblioteca: ItemBiblioteca
+    +Decorator(ItemBiblioteca itemBiblioteca)
+    +void Exibe()
+}
+
+class Emprestado {
+    -emprestados: List<string>
+    +Emprestado(ItemBiblioteca itemBiblioteca)
+    +void EmprestarItem(string nome)
+    +void DevolverItem(string nome)
+    +void Exibe()
+}
+
+ItemBiblioteca <|-- Livro
+ItemBiblioteca <|-- Video
+ItemBiblioteca <|-- Decorator
+Decorator <|-- Emprestado
+Decorator o-- ItemBiblioteca
+' Emprestado o-- List
+
+@enduml;

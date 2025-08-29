@@ -1,0 +1,30 @@
+@startuml Facade
+
+' Diagrama de Classes - Facade
+
+class Facade {
+    -um: SubSistemaUm
+    -dois: SubSistemaDois
+    -tres: SubSistemaTres
+    +Facade()
+    +void MetodoA()
+    +void MetodoB()
+}
+
+class SubSistemaUm {
+    +void MetodoUm()
+}
+
+class SubSistemaDois {
+    +void MetodoDois()
+}
+
+class SubSistemaTres {
+    +void MetodoTres()
+}
+
+Facade o-- SubSistemaUm
+Facade o-- SubSistemaDois
+Facade o-- SubSistemaTres
+
+@enduml;

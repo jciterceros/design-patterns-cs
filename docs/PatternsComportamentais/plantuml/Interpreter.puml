@@ -1,0 +1,56 @@
+@startuml Interpreter
+
+' Diagrama de Classes - Interpreter
+
+class Contexto {
+    +Input: string
+    +Output: int
+}
+
+abstract class Expressao {
+    +string Um()
+    +string Quatro()
+    +string Cinco()
+    +string Nove()
+    +int Multiplicar()
+    +void Interpertador(Contexto contexto)
+}
+
+class MilharesExpressao {
+    +string Um()
+    +string Quatro()
+    +string Cinco()
+    +string Nove()
+    +int Multiplicar()
+}
+
+class CentenasExpressao {
+    +string Um()
+    +string Quatro()
+    +string Cinco()
+    +string Nove()
+    +int Multiplicar()
+}
+
+class DezenasExpressao {
+    +string Um()
+    +string Quatro()
+    +string Cinco()
+    +string Nove()
+    +int Multiplicar()
+}
+
+class UnidadeExpressao {
+    +string Um()
+    +string Quatro()
+    +string Cinco()
+    +string Nove()
+    +int Multiplicar()
+}
+
+Expressao <|-- MilharesExpressao
+Expressao <|-- CentenasExpressao
+Expressao <|-- DezenasExpressao
+Expressao <|-- UnidadeExpressao
+
+@enduml;

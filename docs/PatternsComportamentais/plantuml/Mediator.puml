@@ -1,0 +1,39 @@
+@startuml Mediator
+
+' Diagrama de Classes - Mediator
+
+abstract class Mediador {
+    +void Enviar(string mensagem, Colega colega)
+}
+
+class MediadorConcreto {
+    -Colega1: ColegaConcreto1
+    -Colega2: ColegaConcreto2
+    +void Enviar(string mensagem, Colega colega)
+}
+
+abstract class Colega {
+    -mediador: Mediador
+    +Colega(Mediador mediador)
+}
+
+class ColegaConcreto1 {
+    +ColegaConcreto1(Mediador mediador)
+    +void Enviar(string mensagem)
+    +void Notificar(string mensagem)
+}
+
+class ColegaConcreto2 {
+    +ColegaConcreto2(Mediador mediador)
+    +void Enviar(string mensagem)
+    +void Notificar(string mensagem)
+}
+
+Mediador <|-- MediadorConcreto
+Colega <|-- ColegaConcreto1
+Colega <|-- ColegaConcreto2
+Colega o-- Mediador
+MediadorConcreto o-- ColegaConcreto1
+MediadorConcreto o-- ColegaConcreto2
+
+@enduml;

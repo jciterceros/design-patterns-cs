@@ -1,0 +1,34 @@
+@startuml Strategy
+
+' Diagrama de Classes - Strategy
+
+abstract class SortStrategy {
+    +void Sort(List<string> list)
+}
+
+class QuickSort {
+    +void Sort(List<string> list)
+}
+
+class ShellSort {
+    +void Sort(List<string> list)
+}
+
+class MergeSort {
+    +void Sort(List<string> list)
+}
+
+class SortedList {
+    -_list: List<string>
+    -_sortStrategy: SortStrategy
+    +void SetSortStategy(SortStrategy sortStrategy)
+    +void Add(string name)
+    +void Sort()
+}
+
+SortStrategy <|-- QuickSort
+SortStrategy <|-- ShellSort
+SortStrategy <|-- MergeSort
+SortedList o-- SortStrategy
+
+@enduml;

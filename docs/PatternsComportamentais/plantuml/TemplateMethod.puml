@@ -1,0 +1,24 @@
+@startuml TemplateMethod
+
+' Diagrama de Classes - Template Method
+
+abstract class AbstractClass {
+    +void PrimitveOperation1()
+    +void PrimitveOperation2()
+    +void TemplateMethod()
+}
+
+class ConcreteClassA {
+    +void PrimitveOperation1()
+    +void PrimitveOperation2()
+}
+
+class ConcreteClassB {
+    +void PrimitveOperation1()
+    +void PrimitveOperation2()
+}
+
+AbstractClass <|-- ConcreteClassA
+AbstractClass <|-- ConcreteClassB
+
+@enduml;

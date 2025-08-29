@@ -1,0 +1,28 @@
+@startuml State
+
+' Diagrama de Classes - State
+
+abstract class State {
+    +void Handle(Context context)
+}
+
+class ConcreteStateA {
+    +void Handle(Context context)
+}
+
+class ConcreteStateB {
+    +void Handle(Context context)
+}
+
+class Context {
+    -_state: State
+    +State: State
+    +Context(State state)
+    +void Request()
+}
+
+State <|-- ConcreteStateA
+State <|-- ConcreteStateB
+Context o-- State
+
+@enduml;

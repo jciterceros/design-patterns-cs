@@ -1,0 +1,43 @@
+@startuml Flyweight
+
+' Diagrama de Classes - Flyweight
+
+abstract class Tartaruga {
+    -condicao: string
+    -acao: string
+    +Cor: string
+    +void Mostra(string cor)
+}
+
+class Azul {
+    +Azul()
+    +void Mostra(string cor)
+}
+
+class Verde {
+    +Verde()
+    +void Mostra(string cor)
+}
+
+class Vermelha {
+    +Vermelha()
+    +void Mostra(string cor)
+}
+
+class Laranja {
+    +Laranja()
+    +void Mostra(string cor)
+}
+
+class Fabrica_Flyweight {
+    -lista_de_tartarugas: Dictionary<string, Tartaruga>
+    +Tartaruga GetTartaruga(string cor)
+}
+
+Tartaruga <|-- Azul
+Tartaruga <|-- Verde
+Tartaruga <|-- Vermelha
+Tartaruga <|-- Laranja
+Fabrica_Flyweight o-- Tartaruga
+
+@enduml;

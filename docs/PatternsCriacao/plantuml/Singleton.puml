@@ -1,0 +1,24 @@
+@startuml Singleton
+
+' Diagrama de Classes - Singleton
+
+class BolaComSingleton {
+    -static instancia: BolaComSingleton
+    +static GetInstancia: BolaComSingleton
+    +void Mensagem(string msg)
+}
+
+class BolaSemSingleton {
+    +BolaSemSingleton()
+    +void Mensagem(string msg)
+}
+
+class Program {
+    +void UsandoSingleton()
+    +void UsandoMetodoTradicional()
+}
+
+Program ..> BolaComSingleton
+Program ..> BolaSemSingleton
+
+@enduml;

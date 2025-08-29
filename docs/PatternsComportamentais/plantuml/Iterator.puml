@@ -1,0 +1,38 @@
+@startuml Iterator
+
+' Diagrama de Classes - Iterator
+
+abstract class Aggregate {
+    +Iterator CreateIterator()
+}
+
+class ConcretAggregate {
+    -_items: ArrayList
+    +int Count
+    +object this[int index]
+    +Iterator CreateIterator()
+}
+
+abstract class Iterator {
+    +object First()
+    +object Next()
+    +bool IsDone()
+    +object CurrentItem()
+}
+
+class ConcretIterator {
+    -_aggregate: ConcretAggregate
+    -_current: int
+    +ConcretIterator(ConcretAggregate aggregate)
+    +object First()
+    +object Next()
+    +bool IsDone()
+    +object CurrentItem()
+}
+
+Aggregate <|-- ConcretAggregate
+Iterator <|-- ConcretIterator
+ConcretAggregate o-- ConcretIterator
+ConcretIterator o-- ConcretAggregate
+
+@enduml;

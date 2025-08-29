@@ -1,0 +1,34 @@
+@startuml Observer
+
+' Diagrama de Classes - Observer
+
+abstract class Assunto {
+    -_observadores: List<Observador>
+    +void Anexar(Observador observador)
+    +void Desanexar(Observador observador)
+    +void Notificar()
+}
+
+class AssuntoConcreto {
+    +EstadoAssunto: string
+}
+
+abstract class Observador {
+    +void Update()
+}
+
+class ObservadorConcreto {
+    -_nome: string
+    -_estadoObservador: string
+    -_assunto: AssuntoConcreto
+    +ObservadorConcreto(AssuntoConcreto assunto, string nome)
+    +void Update()
+    +Assunto: AssuntoConcreto
+}
+
+Assunto <|-- AssuntoConcreto
+Observador <|-- ObservadorConcreto
+Assunto o-- Observador
+ObservadorConcreto o-- AssuntoConcreto
+
+@enduml;

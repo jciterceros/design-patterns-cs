@@ -1,0 +1,32 @@
+@startuml Composite
+
+' Diagrama de Classes - Composite
+
+abstract class Componente {
+    -nome: string
+    +Componente(string nome)
+    +void Adicionar(Componente c)
+    +void Remover(Componente c)
+    +void Mostrar(int profundidade)
+}
+
+class Composite {
+    -filhos: List<Componente>
+    +Composite(string nome)
+    +void Adicionar(Componente c)
+    +void Remover(Componente c)
+    +void Mostrar(int profundidade)
+}
+
+class Folha {
+    +Folha(string nome)
+    +void Adicionar(Componente c)
+    +void Remover(Componente c)
+    +void Mostrar(int profundidade)
+}
+
+Componente <|-- Composite
+Componente <|-- Folha
+Composite o-- Componente
+
+@enduml;

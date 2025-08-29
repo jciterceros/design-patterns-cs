@@ -1,0 +1,33 @@
+@startuml FactoryMethod
+
+' Diagrama de Classes - Factory Method
+
+interface IPersonagem {
+    +void Escolhido()
+}
+
+class LiuKang {
+    +void Escolhido()
+}
+
+class SubZero {
+    +void Escolhido()
+}
+
+class Scorpion {
+    +void Escolhido()
+}
+
+class FactoryMethod {
+    +IPersonagem Escolher_Personagem(string personagem)
+}
+
+IPersonagem <|.. LiuKang
+IPersonagem <|.. SubZero
+IPersonagem <|.. Scorpion
+FactoryMethod ..> IPersonagem
+FactoryMethod ..> LiuKang
+FactoryMethod ..> SubZero
+FactoryMethod ..> Scorpion
+
+@enduml;

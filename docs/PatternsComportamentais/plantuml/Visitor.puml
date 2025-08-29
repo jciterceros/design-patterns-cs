@@ -1,0 +1,50 @@
+@startuml Visitor
+
+' Diagrama de Classes - Visitor
+
+abstract class Visitor {
+    +void VisitConcreteElementA(ConcreteElementA concreteElementA)
+    +void VisitConcreteElementB(ConcreteElementB concreteElementB)
+}
+
+class ConcreteVisitor1 {
+    +void VisitConcreteElementA(ConcreteElementA concreteElementA)
+    +void VisitConcreteElementB(ConcreteElementB concreteElementB)
+}
+
+class ConcreteVisitor2 {
+    +void VisitConcreteElementA(ConcreteElementA concreteElementA)
+    +void VisitConcreteElementB(ConcreteElementB concreteElementB)
+}
+
+abstract class Element {
+    +void Accept(Visitor visitor)
+}
+
+class ConcreteElementA {
+    +void Accept(Visitor visitor)
+    +void OperationA()
+}
+
+class ConcreteElementB {
+    +void Accept(Visitor visitor)
+    +void OperationB()
+}
+
+class ObjectStruture {
+    -elementos: List<Element>
+    +void Anexar(Element elemento)
+    +void Desanexar(Element elemento)
+    +void Accept(Visitor visitor)
+}
+
+Visitor <|-- ConcreteVisitor1
+Visitor <|-- ConcreteVisitor2
+Element <|-- ConcreteElementA
+Element <|-- ConcreteElementB
+ObjectStruture o-- Element
+ConcreteElementA ..> Visitor
+ConcreteElementB ..> Visitor
+ObjectStruture ..> Visitor
+
+@enduml;

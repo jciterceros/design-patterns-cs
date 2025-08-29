@@ -1,0 +1,27 @@
+@startuml ChainOfResponsibility
+
+' Diagrama de Classes - Chain of Responsibility
+
+abstract class Handler {
+    +Handler sucessor
+    +void HandleRequest(int request)
+}
+
+class ConcreteHandler1 {
+    +void HandleRequest(int request)
+}
+
+class ConcreteHandler2 {
+    +void HandleRequest(int request)
+}
+
+class ConcreteHandler3 {
+    +void HandleRequest(int request)
+}
+
+Handler <|-- ConcreteHandler1
+Handler <|-- ConcreteHandler2
+Handler <|-- ConcreteHandler3
+Handler o-- Handler : sucessor
+
+@enduml;

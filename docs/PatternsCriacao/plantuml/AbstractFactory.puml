@@ -1,0 +1,39 @@
+@startuml AbstractFactory
+
+' Diagrama de Classes - Abstract Factory
+
+interface CarroFactory {
+    +Carro criarCarro()
+    +Roda criarRoda()
+    +Som criarSom()
+}
+
+class Carro {}
+class Roda {}
+class Som {}
+class CDPlayer {}
+class BluetoohPlayer {}
+
+CarroFactory <|.. CarroLuxoFactory
+CarroFactory <|.. CarroPopularFactory
+
+CarroLuxoFactory --|> CarroFactory
+CarroPopularFactory --|> CarroFactory
+
+CarroLuxoFactory ..> Carro
+CarroLuxoFactory ..> RodaLigaLeve
+CarroLuxoFactory ..> BluetoohPlayer
+
+CarroPopularFactory ..> Carro
+CarroPopularFactory ..> RodaSimples
+CarroPopularFactory ..> CDPlayer
+
+Roda <|-- RodaLigaLeve
+Roda <|-- RodaSimples
+Som <|-- CDPlayer
+Som <|-- BluetoohPlayer
+
+Carro o-- Roda
+Carro o-- Som
+
+@enduml;

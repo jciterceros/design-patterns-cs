@@ -1,0 +1,24 @@
+@startuml Memento
+
+' Diagrama de Classes - Memento
+
+class Originator {
+    -_state: string
+    +State: string
+    +Memento CreateMemento()
+    +void SetMemento(Memento memento)
+}
+
+class Memento {
+    +State: string
+    +Memento(string state)
+}
+
+class Caretaker {
+    +Memento: Memento
+}
+
+Originator o-- Memento
+Caretaker o-- Memento
+
+@enduml;

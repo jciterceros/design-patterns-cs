@@ -1,0 +1,26 @@
+@startuml Prototype
+
+' Diagrama de Classes - Prototype
+
+interface IFuncionario {
+    +IFuncionario Clone()
+}
+
+class FuncionarioPermanente {
+    +Nome: string
+    +Idade: int
+    +Tipo: string
+    +IFuncionario Clone()
+}
+
+class FuncionarioTemporario {
+    +Nome: string
+    +Idade: int
+    +Tipo: string
+    +IFuncionario Clone()
+}
+
+IFuncionario <|.. FuncionarioPermanente
+IFuncionario <|.. FuncionarioTemporario
+
+@enduml;

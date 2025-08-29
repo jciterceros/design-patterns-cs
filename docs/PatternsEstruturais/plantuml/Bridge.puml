@@ -1,0 +1,36 @@
+@startuml Bridge
+
+' Diagrama de Classes - Bridge
+
+interface ICanal {
+    +string Canal()
+    +string Status()
+}
+
+class Filme {
+    +string Canal()
+    +string Status()
+}
+
+class Documentario {
+    +string Canal()
+    +string Status()
+}
+
+class Culinaria {
+    +string Canal()
+    +string Status()
+}
+
+class SmartTv {
+    +ICanal canal_atual
+    +void ExibeCanalSintonizado()
+    +void PlayTv()
+}
+
+ICanal <|.. Filme
+ICanal <|.. Documentario
+ICanal <|.. Culinaria
+SmartTv o-- ICanal
+
+@enduml;

@@ -1,0 +1,30 @@
+@startuml Command
+
+' Diagrama de Classes - Command
+
+abstract class Command {
+    -receiver: Receiver
+    +Command(receiver: Receiver)
+    +void Execute()
+}
+
+class ConcreteCommand {
+    +ConcreteCommand(receiver: Receiver)
+    +void Execute()
+}
+
+class Invoker {
+    -command: Command
+    +void ExecuteCommand()
+}
+
+class Receiver {
+    +void Action()
+}
+
+Command <|-- ConcreteCommand
+Invoker ..> Command
+Command o-- Receiver
+ConcreteCommand o-- Receiver
+
+@enduml;

@@ -1,0 +1,35 @@
+@startuml Adapter
+
+' Diagrama de Classes - Adapter
+
+interface IAtaqueInimigo {
+    +void ArmaFogo()
+    +void Movimenta()
+    +void Pilotar(String piloto)
+}
+
+class TanqueInimigo {
+    +void ArmaFogo()
+    +void Movimenta()
+    +void Pilotar(String piloto)
+}
+
+class RoboInimigo {
+    +void EsgamarComMaos()
+    +void AndarFrente()
+    +void ReagirContraHumano(String piloto)
+}
+
+class RoboInimigoAdapter {
+    -Robo: RoboInimigo
+    +RoboInimigoAdapter(RoboInimigo robo)
+    +void ArmaFogo()
+    +void Movimenta()
+    +void Pilotar(String piloto)
+}
+
+IAtaqueInimigo <|.. TanqueInimigo
+IAtaqueInimigo <|.. RoboInimigoAdapter
+RoboInimigoAdapter o-- RoboInimigo
+
+@enduml;

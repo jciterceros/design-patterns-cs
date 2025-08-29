@@ -1,0 +1,22 @@
+@startuml Proxy
+
+' Diagrama de Classes - Proxy
+
+abstract class Subject {
+    +void Requisicao()
+}
+
+class RealSubject {
+    +void Requisicao()
+}
+
+class Proxy {
+    -realSubject: RealSubject
+    +void Requisicao()
+}
+
+Subject <|-- RealSubject
+Subject <|-- Proxy
+Proxy o-- RealSubject
+
+@enduml;
